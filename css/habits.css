@@ -4,6 +4,282 @@
    Use the colour variables from base.css so both themes work.
    ========================================================================== */
 
-.habits-placeholder {
+/* ---------- Add habit ---------- */
+
+.habits-add-row {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.habits-add-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.habits-message {
+  margin-top: var(--space-3);
+}
+
+/* ---------- Card header ---------- */
+
+.habits-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.habits-card-head .card-title {
+  margin-bottom: 0;
+}
+
+.habits-date {
+  font-size: 0.9rem;
+}
+
+/* ---------- Today list ---------- */
+
+.habits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.habits-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.habits-item:first-child {
+  border-top: none;
+}
+
+.habits-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.habits-checkbox {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.habits-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.habits-checkbox:checked + .habits-name {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.habits-meta {
+  display: flex;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.habits-streak-on {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.habits-actions .btn-small {
+  min-height: 44px;
+}
+
+.habits-edit,
+.habits-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.habits-confirm-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.habits-edit .btn-small,
+.habits-confirm .btn-small {
+  min-height: 44px;
+}
+
+/* ---------- Month picker ---------- */
+
+.habits-month-nav {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.habits-month-btn {
+  flex: 0 0 44px;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.habits-month-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.habits-grid-empty,
+.habits-grid-note {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Month grid (scrolls sideways inside the card) ---------- */
+
+.habits-grid-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0 var(--space-4) var(--space-2);
+}
+
+.habits-grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+.habits-grid-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 96px;
+  max-width: 120px;
+  padding: 0 var(--space-2) 0 0;
+  background: var(--color-surface);
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habits-grid-corner {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.habits-grid-day {
+  min-width: 44px;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 600;
+}
+
+.habits-grid-wd,
+.habits-grid-num {
+  display: block;
+  line-height: 1.2;
+}
+
+.habits-grid-wd {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.habits-grid-cellwrap {
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.habits-grid-today {
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.habits-cell {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.habits-cell:hover {
+  border-color: var(--color-text-muted);
+}
+
+.habits-cell:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+.habits-cell[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.habits-cell:disabled {
+  background: var(--color-surface-2);
   border-style: dashed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.habits-grid-count {
+  padding: 0 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ---------- Laptop / wider screens ---------- */
+
+@media (min-width: 768px) {
+  .habits-check {
+    flex: 1 1 240px;
+  }
+
+  .habits-meta {
+    flex: 0 0 auto;
+  }
+
+  .habits-actions .btn-small {
+    min-height: 34px;
+  }
+
+  .habits-grid-name {
+    max-width: 160px;
+  }
+
+  .habits-grid-day {
+    min-width: 36px;
+  }
+
+  .habits-cell {
+    width: 36px;
+    height: 36px;
+  }
 }
