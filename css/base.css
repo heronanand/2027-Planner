@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Planner 2027 — base styles
+   Shared layout, theme variables and components (cards, buttons, inputs).
+   Module styles live in their own files and use a module prefix.
+   ========================================================================== */
+
+/* ---------- Theme variables ---------- */
+
+:root {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f4;
+  --color-text: #1b1f24;
+  --color-text-muted: #5f6b7a;
+  --color-border: #dde1e7;
+  --color-primary: #3b5bdb;
+  --color-primary-hover: #304bc0;
+  --color-primary-text: #ffffff;
+  --color-danger: #d63b3b;
+  --color-danger-hover: #b92f2f;
+  --color-success: #2f9e44;
+  --color-focus: rgba(59, 91, 219, 0.35);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nav-height: 60px;
+  --content-max: 760px;
+
+  color-scheme: light;
+}
+
+/* Dark theme: follows the system unless the user picked light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #121418;
+    --color-surface: #1b1e24;
+    --color-surface-2: #252932;
+    --color-text: #e8eaee;
+    --color-text-muted: #9aa4b2;
+    --color-border: #2f343e;
+    --color-primary: #6b8afd;
+    --color-primary-hover: #8aa2ff;
+    --color-primary-text: #0d1020;
+    --color-danger: #f06464;
+    --color-danger-hover: #ff8080;
+    --color-success: #51cf66;
+    --color-focus: rgba(107, 138, 253, 0.4);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+/* Dark theme chosen explicitly. Keep in sync with the block above. */
+:root[data-theme="dark"] {
+  --color-bg: #121418;
+  --color-surface: #1b1e24;
+  --color-surface-2: #252932;
+  --color-text: #e8eaee;
+  --color-text-muted: #9aa4b2;
+  --color-border: #2f343e;
+  --color-primary: #6b8afd;
+  --color-primary-hover: #8aa2ff;
+  --color-primary-text: #0d1020;
+  --color-danger: #f06464;
+  --color-danger-hover: #ff8080;
+  --color-success: #51cf66;
+  --color-focus: rgba(107, 138, 253, 0.4);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  /* Room for the fixed bottom nav on mobile. */
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Layout: header ---------- */
+
+.app-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.app-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.app-date {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Layout: navigation (bottom bar on mobile) ---------- */
+
+.app-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-nav-inner {
+  display: flex;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.app-nav-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-height);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-top: 3px solid transparent;
+}
+
+.app-nav-link:hover {
+  color: var(--color-text);
+}
+
+.app-nav-link.is-active {
+  color: var(--color-primary);
+  border-top-color: var(--color-primary);
+}
+
+.app-nav-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--color-focus);
+}
+
+/* ---------- Layout: main ---------- */
+
+.app-main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.app-section > * + * {
+  margin-top: var(--space-4);
+}
+
+.section-title {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Laptop / wider screens: nav moves to the top ---------- */
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .app-header-inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-4) var(--space-3);
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .app-nav {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0;
+  }
+
+  .app-nav-inner {
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .app-nav-link {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 var(--space-3);
+    border-top: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .app-nav-link.is-active {
+    border-bottom-color: var(--color-primary);
+  }
+
+  .app-main {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+}
+
+/* ---------- Shared components: card ---------- */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-2);
+}
+
+.card-muted {
+  color: var(--color-text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-6) var(--space-4);
+}
+
+/* ---------- Shared components: buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px; /* comfortable touch target */
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--color-text-muted);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.btn-small {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  font-size: 0.9rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Shared components: inputs ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+/* Segmented control (used for the theme switch). */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segmented-option {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.segmented-option:last-child {
+  border-right: none;
+}
+
+.segmented-option[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.segmented-option:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--color-focus);
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.message-success {
+  background: color-mix(in srgb, var(--color-success) 15%, transparent);
+  color: var(--color-text);
+}
+
+.message-error {
+  background: color-mix(in srgb, var(--color-danger) 15%, transparent);
+  color: var(--color-text);
+}
+
+/* ---------- Settings (part of the base app) ---------- */
+
+.settings-hint {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.settings-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.settings-version {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Planner 2027</title>
+
+  <!-- Applies the saved theme before first paint to avoid a flash. -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('planner2027:settings');
+        var theme = raw ? JSON.parse(raw).theme : 'system';
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) { /* ignore: fall back to system theme */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/today.css">
+  <link rel="stylesheet" href="css/habits.css">
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <h1 class="app-title">Planner 2027</h1>
+      <p class="app-date" id="app-date"></p>
+    </div>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <div class="app-nav-inner">
+      <a class="app-nav-link" href="#today" data-section="today">Today</a>
+      <a class="app-nav-link" href="#habits" data-section="habits">Habits</a>
+      <a class="app-nav-link" href="#goals" data-section="goals">Goals</a>
+      <a class="app-nav-link" href="#settings" data-section="settings">Settings</a>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <section class="app-section" id="section-today" data-section="today" aria-label="Today" hidden></section>
+    <section class="app-section" id="section-habits" data-section="habits" aria-label="Habits" hidden></section>
+    <section class="app-section" id="section-goals" data-section="goals" aria-label="Goals" hidden></section>
+    <section class="app-section" id="section-settings" data-section="settings" aria-label="Settings" hidden></section>
+  </main>
+
+  <!-- Order matters: storage first, then modules, then app.js (which starts them). -->
+  <script src="js/storage.js"></script>
+  <script src="js/today.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

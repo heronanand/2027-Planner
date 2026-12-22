@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Planner 2027 — Today module styles
+   Only the Today session edits this file. Prefix every class with "today-".
+   Use the colour variables from base.css so both themes work.
+   ========================================================================== */
+
+.today-placeholder {
+  border-style: dashed;
+}

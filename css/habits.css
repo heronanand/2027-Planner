@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Planner 2027 — Habits module styles
+   Only the Habits session edits this file. Prefix every class with "habits-".
+   Use the colour variables from base.css so both themes work.
+   ========================================================================== */
+
+.habits-placeholder {
+  border-style: dashed;
+}

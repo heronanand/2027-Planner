@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Planner 2027 — Goals module styles
+   Only the Goals session edits this file. Prefix every class with "goals-".
+   Use the colour variables from base.css so both themes work.
+   ========================================================================== */
+
+.goals-placeholder {
+  border-style: dashed;
+}
